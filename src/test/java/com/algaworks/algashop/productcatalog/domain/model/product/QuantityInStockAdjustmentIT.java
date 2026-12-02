@@ -1,6 +1,7 @@
 package com.algaworks.algashop.productcatalog.domain.model.product;
 
 import com.algaworks.algashop.productcatalog.TestcontainerMongoDBConfig;
+import com.algaworks.algashop.productcatalog.domain.model.stock.QuantityInStockAdjustment;
 import com.algaworks.algashop.productcatalog.infrastructure.persistence.MongoConfig;
 import com.algaworks.algashop.productcatalog.infrastructure.persistence.dataload.DataLoadProperties;
 import com.algaworks.algashop.productcatalog.infrastructure.persistence.dataload.DataLoader;

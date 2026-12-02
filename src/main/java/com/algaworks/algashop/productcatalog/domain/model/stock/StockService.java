@@ -1,7 +1,10 @@
-package com.algaworks.algashop.productcatalog.domain.model.product;
+package com.algaworks.algashop.productcatalog.domain.model.stock;
 
 import com.algaworks.algashop.productcatalog.domain.model.DomainEventPublisher;
 import com.algaworks.algashop.productcatalog.domain.model.DomainException;
+import com.algaworks.algashop.productcatalog.domain.model.product.Product;
+import com.algaworks.algashop.productcatalog.domain.model.product.ProductRestockedEvent;
+import com.algaworks.algashop.productcatalog.domain.model.product.ProductSoldOutEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

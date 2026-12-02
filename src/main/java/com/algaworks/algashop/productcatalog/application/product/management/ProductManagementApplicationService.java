@@ -8,9 +8,9 @@ import com.algaworks.algashop.productcatalog.domain.model.category.CategoryRepos
 import com.algaworks.algashop.productcatalog.domain.model.product.Product;
 import com.algaworks.algashop.productcatalog.domain.model.product.ProductNotFoundException;
 import com.algaworks.algashop.productcatalog.domain.model.product.ProductRepository;
-import com.algaworks.algashop.productcatalog.domain.model.product.StockMovement;
-import com.algaworks.algashop.productcatalog.domain.model.product.StockMovementRepository;
-import com.algaworks.algashop.productcatalog.domain.model.product.StockService;
+import com.algaworks.algashop.productcatalog.domain.model.stock.StockMovement;
+import com.algaworks.algashop.productcatalog.domain.model.stock.StockMovementRepository;
+import com.algaworks.algashop.productcatalog.domain.model.stock.StockService;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;

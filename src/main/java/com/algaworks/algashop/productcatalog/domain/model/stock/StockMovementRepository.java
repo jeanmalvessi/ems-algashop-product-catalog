@@ -1,4 +1,4 @@
-package com.algaworks.algashop.productcatalog.domain.model.product;
+package com.algaworks.algashop.productcatalog.domain.model.stock;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
 

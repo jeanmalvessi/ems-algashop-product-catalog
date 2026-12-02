@@ -2,7 +2,7 @@ package com.algaworks.algashop.productcatalog.infrastructure.persistence.product
 
 import com.algaworks.algashop.productcatalog.domain.model.product.Product;
 import com.algaworks.algashop.productcatalog.domain.model.product.ProductNotFoundException;
-import com.algaworks.algashop.productcatalog.domain.model.product.QuantityInStockAdjustment;
+import com.algaworks.algashop.productcatalog.domain.model.stock.QuantityInStockAdjustment;
 import lombok.RequiredArgsConstructor;
 import org.bson.Document;
 import org.springframework.data.mongodb.core.FindAndModifyOptions;

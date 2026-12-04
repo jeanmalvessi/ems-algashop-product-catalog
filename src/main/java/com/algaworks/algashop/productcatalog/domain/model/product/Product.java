@@ -182,6 +182,13 @@ public class Product extends AbstractAggregateRoot<Product> {
         }
     }
 
+    public boolean hasQuantity(Integer quantity) {
+        if (quantity < 1) {
+            throw new IllegalArgumentException();
+        }
+        return this.getQuantityInStock() != null && this.getQuantityInStock() >= quantity;
+    }
+
     private Image findImageById(UUID imageId) {
         return getImage(imageId).orElseThrow(() ->
                 new DomainException(String.format("Image of id %s was not found on product %s", imageId, id)));
@@ -291,12 +298,5 @@ public class Product extends AbstractAggregateRoot<Product> {
                 .multiply(BigDecimal.valueOf(100))
                 .setScale(0, RoundingMode.HALF_UP)
                 .intValue();
-    }
-
-    public boolean hasQuantity(Integer quantity) {
-        if (quantity < 1) {
-            throw new IllegalArgumentException();
-        }
-        return this.getQuantityInStock() != null && this.getQuantityInStock() >= quantity;
     }
 }

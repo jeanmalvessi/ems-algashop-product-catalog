@@ -292,4 +292,11 @@ public class Product extends AbstractAggregateRoot<Product> {
                 .setScale(0, RoundingMode.HALF_UP)
                 .intValue();
     }
+
+    public boolean hasQuantity(Integer quantity) {
+        if (quantity < 1) {
+            throw new IllegalArgumentException();
+        }
+        return this.getQuantityInStock() != null && this.getQuantityInStock() >= quantity;
+    }
 }

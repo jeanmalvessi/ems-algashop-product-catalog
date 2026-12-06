@@ -35,6 +35,7 @@ spring:
     bootstrap-servers: algashop-kafka-1:9092,algashop-kafka-2:9093,algashop-kafka-3:9094 #ponto inicial de conexão
     properties:
       spring.json.type.mapping:
+        Ordering.OrderPaidIntegrationEvent:com.algaworks.algashop.productcatalog.application.order.event.OrderPaidIntegrationEvent,
         ProductCatalog.ProductDelistedIntegrationEvent:com.algaworks.algashop.productcatalog.application.product.event.ProductDelistedIntegrationEvent,
         ProductCatalog.ProductListedIntegrationEvent:com.algaworks.algashop.productcatalog.application.product.event.ProductListedIntegrationEvent,
         ProductCatalog.ProductAddedIntegrationEvent:com.algaworks.algashop.productcatalog.application.product.event.ProductAddedIntegrationEvent,
@@ -64,7 +65,7 @@ spring:
         spring.json.trusted.packages: com.algaworks.algashop.*
         spring.json.key.default.type: java.lang.String
         spring.json.value.default.type: java.lang.String
-        spring.json.value.type.method: com.algaworks.algashop.product.catalog.infrastructure.kafka.KafkaConsumerTypeIdIdentifier.readType
+        spring.json.value.type.method: com.algaworks.algashop.productcatalog.infrastructure.kafka.KafkaConsumerTypeIdIdentifier.readType
 logging:
   level:
     org.mongodb.driver.protocol.command: DEBUG

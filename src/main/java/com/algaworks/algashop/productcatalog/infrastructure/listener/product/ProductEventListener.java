@@ -1,11 +1,6 @@
 package com.algaworks.algashop.productcatalog.infrastructure.listener.product;
 
-import com.algaworks.algashop.productcatalog.application.product.event.ProductAddedIntegrationEvent;
-import com.algaworks.algashop.productcatalog.application.product.event.ProductDelistedIntegrationEvent;
-import com.algaworks.algashop.productcatalog.application.product.event.ProductIntegrationEventPublisher;
-import com.algaworks.algashop.productcatalog.application.product.event.ProductListedIntegrationEvent;
-import com.algaworks.algashop.productcatalog.application.product.event.ProductPriceChangedIntegrationEvent;
-import com.algaworks.algashop.productcatalog.application.product.event.ProductPriceChangedV2IntegrationEvent;
+import com.algaworks.algashop.productcatalog.application.product.event.*;
 import com.algaworks.algashop.productcatalog.application.utility.Mapper;
 import com.algaworks.algashop.productcatalog.domain.model.product.ProductAddedEvent;
 import com.algaworks.algashop.productcatalog.domain.model.product.ProductDelistedEvent;
@@ -43,7 +38,8 @@ public class ProductEventListener {
     @Async
     public void handle(ProductPlacedOnSaleEvent event) {
         log.info("ProductPlacedOnSaleEvent " + event);
-        //integrationEventPublisher.send(event, event.getProductId().toString(),"product-catalog.product.events");
+        var integrationEvent = mapper.convert(event, ProductPlacedOnSaleIntegrationEvent.class);
+        integrationEventPublisher.send(integrationEvent);
     }
 
     @TransactionalEventListener
@@ -74,13 +70,15 @@ public class ProductEventListener {
     @Async
     public void handle(ProductRestockedEvent event) {
         log.info("ProductRestockedEvent  " + event);
-        //integrationEventPublisher.send(event, event.getProductId().toString(),"product-catalog.product.events");
+        var integrationEvent = mapper.convert(event, ProductRestockedIntegrationEvent.class);
+        integrationEventPublisher.send(integrationEvent);
     }
 
     @TransactionalEventListener
     @Async
     public void handle(ProductSoldOutEvent event) {
         log.info("ProductSoldOutEvent " + event);
-        //integrationEventPublisher.send(event, event.getProductId().toString(),"product-catalog.product.events");
+        var integrationEvent = mapper.convert(event, ProductSoldOutIntegrationEvent.class);
+        integrationEventPublisher.send(integrationEvent);
     }
 }

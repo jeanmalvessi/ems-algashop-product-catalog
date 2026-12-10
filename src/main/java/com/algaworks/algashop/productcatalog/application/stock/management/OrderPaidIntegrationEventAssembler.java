@@ -5,6 +5,7 @@ import com.algaworks.algashop.productcatalog.application.order.event.OrderPaidIn
 import org.springframework.stereotype.Component;
 
 @Component
+@Deprecated
 public class OrderPaidIntegrationEventAssembler {
 
     public StockReservationInput toStockReservationInput(OrderPaidIntegrationEvent event) {

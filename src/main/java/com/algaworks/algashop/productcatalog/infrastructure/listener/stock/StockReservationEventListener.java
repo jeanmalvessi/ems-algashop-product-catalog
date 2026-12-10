@@ -14,22 +14,23 @@ import org.springframework.transaction.event.TransactionalEventListener;
 @Component
 @Slf4j
 @RequiredArgsConstructor
+@Deprecated
 public class StockReservationEventListener {
 
-    private final StockIntegrationEventPublisher integrationEventPublisher;
+    //private final StockIntegrationEventPublisher integrationEventPublisher;
     private final Mapper mapper;
 
     @TransactionalEventListener
     public void handle(StockReservationConfirmedEvent event) {
         log.info("StockReservationConfirmedEvent {}", event);
         var integrationEvent = mapper.convert(event, StockReservationConfirmedIntegrationEvent.class);
-        integrationEventPublisher.send(integrationEvent);
+        //integrationEventPublisher.send(integrationEvent);
     }
 
     @TransactionalEventListener
     public void handle(StockReservationRejectedEvent event) {
         log.info("StockReservationRejectedEvent {}", event);
         var integrationEvent = mapper.convert(event, StockReservationRejectedIntegrationEvent.class);
-        integrationEventPublisher.send(integrationEvent);
+        //integrationEventPublisher.send(integrationEvent);
     }
 }

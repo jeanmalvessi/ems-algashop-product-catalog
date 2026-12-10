@@ -18,7 +18,7 @@ import java.util.UUID;
 @Setter(AccessLevel.PRIVATE)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = false)
-public class StockReservation extends AbstractAggregateRoot<StockReservation> {
+public class StockReservation /*extends AbstractAggregateRoot<StockReservation>*/ {
 
     @Id
     @EqualsAndHashCode.Include
@@ -46,23 +46,23 @@ public class StockReservation extends AbstractAggregateRoot<StockReservation> {
 
     public static StockReservation confirmed(String orderId, List<StockReservationItem> items) {
         StockReservation stockReservation = new StockReservation(orderId, Status.CONFIRMED, items);
-        stockReservation.registerEvent(
+        /*stockReservation.registerEvent(
                 StockReservationConfirmedEvent.builder()
                         .reservationId(stockReservation.id)
                         .orderId(stockReservation.orderId)
                         .build()
-        );
+        );*/
         return stockReservation;
     }
 
     public static StockReservation rejected(String orderId, List<StockReservationItem> items) {
         StockReservation stockReservation = new StockReservation(orderId, Status.REJECTED, items);
-        stockReservation.registerEvent(
+        /*stockReservation.registerEvent(
                 StockReservationRejectedEvent.builder()
                         .reservationId(stockReservation.id)
                         .orderId(stockReservation.orderId)
                         .build()
-        );
+        );*/
         return stockReservation;
     }
 

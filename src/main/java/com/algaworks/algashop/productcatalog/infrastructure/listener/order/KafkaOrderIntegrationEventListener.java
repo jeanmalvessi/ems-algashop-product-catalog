@@ -16,10 +16,11 @@ import org.springframework.stereotype.Component;
 @Component
 @Slf4j
 @RequiredArgsConstructor
-@KafkaListener(
+/*@KafkaListener(
         id = "#{algaShopMessagingKafkaProperties.orderEventsConsumerGroup}",
         concurrency = "3",
-        topics = "#{algaShopMessagingKafkaProperties.orderEventTopicName}")
+        topics = "#{algaShopMessagingKafkaProperties.orderEventTopicName}")*/
+@Deprecated
 public class KafkaOrderIntegrationEventListener {
 
     private final OrderPaidIntegrationEventAssembler assembler;

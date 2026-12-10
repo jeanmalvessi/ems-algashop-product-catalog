@@ -14,12 +14,12 @@ public class AlgaShopMessagingKafkaProperties {
     @NotBlank
     private String productEventTopicName;
 
-    @NotBlank
+    @Deprecated
     private String orderEventTopicName;
 
-    @NotBlank
+    @Deprecated
     private String stockEventTopicName;
 
-    @NotBlank
+    @Deprecated
     private String orderEventsConsumerGroup;
 }

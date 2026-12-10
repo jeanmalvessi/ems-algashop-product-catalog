@@ -53,19 +53,19 @@ public class KafkaConfig {
                 .build();
     }
 
-    @Bean
+    /*@Bean
     public NewTopic stockEventTopic(AlgaShopMessagingKafkaProperties properties) {
         return TopicBuilder.name(properties.getStockEventTopicName())
                 .partitions(TOPIC_PARTITIONS)
                 .replicas(TOPIC_REPLICAS)
                 .configs(Map.of("min.insync.replicas", "2"))
                 .build();
-    }
+    }*/
 
-    @Bean
+    /*@Bean
     public NewTopic orderEventsDlt(AlgaShopMessagingKafkaProperties properties) {
         return deadLetterTopic(properties.getOrderEventTopicName());
-    }
+    }*/
 
     private NewTopic deadLetterTopic(String sourceTopic) {
         return TopicBuilder.name(DLT_PREFIX + sourceTopic)
@@ -114,12 +114,12 @@ public class KafkaConfig {
         return event -> publish(event, properties.getProductEventTopicName(), kafkaTemplate, beanValidationUtil);
     }
 
-    @Bean
+    /*@Bean
     public StockIntegrationEventPublisher stockIntegrationEventPublisher(KafkaTemplate<String, Object> kafkaTemplate,
                                                                          AlgaShopMessagingKafkaProperties properties,
                                                                          BeanValidationUtil beanValidationUtil) {
         return event -> publish(event, properties.getStockEventTopicName(), kafkaTemplate, beanValidationUtil);
-    }
+    }*/
 
     private void publish(IntegrationEvent event, String destination,
                          KafkaTemplate<String, Object> kafkaTemplate, BeanValidationUtil beanValidationUtil) {

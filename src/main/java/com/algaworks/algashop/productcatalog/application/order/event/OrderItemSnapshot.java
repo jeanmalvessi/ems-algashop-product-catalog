@@ -7,6 +7,7 @@ import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 import java.util.UUID;
 
+@Deprecated
 public record OrderItemSnapshot(
         @NotBlank String id,
         @NotNull UUID productId,

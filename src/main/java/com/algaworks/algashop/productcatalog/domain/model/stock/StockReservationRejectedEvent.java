@@ -10,6 +10,7 @@ import java.util.UUID;
 @Getter
 @ToString
 @Builder
+@Deprecated
 public class StockReservationRejectedEvent {
     private UUID reservationId;
     private String orderId;

@@ -1,6 +1,6 @@
 package com.algaworks.algashop.productcatalog.application.product.event;
 
-import com.algaworks.algashop.productcatalog.application.IntegrationEvent;
+import com.algaworks.algashop.productcatalog.application.OutboundIntegrationEvent;
 import com.algaworks.algashop.productcatalog.domain.model.IdGenerator;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -16,7 +16,7 @@ import java.util.UUID;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class ProductPriceChangedV2IntegrationEvent implements IntegrationEvent {
+public class ProductPriceChangedV2IntegrationEvent implements OutboundIntegrationEvent {
     private UUID idempotencyKey = IdGenerator.generateTimeBasedUUID();
     @NotNull
     private UUID productId;

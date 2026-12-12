@@ -1,9 +1,8 @@
 package com.algaworks.algashop.productcatalog.infrastructure.kafka;
 
 import com.algaworks.algashop.productcatalog.application.EventPublishingException;
-import com.algaworks.algashop.productcatalog.application.IntegrationEvent;
+import com.algaworks.algashop.productcatalog.application.OutboundIntegrationEvent;
 import com.algaworks.algashop.productcatalog.application.product.event.ProductIntegrationEventPublisher;
-import com.algaworks.algashop.productcatalog.application.stock.event.StockIntegrationEventPublisher;
 import com.algaworks.algashop.productcatalog.domain.model.DomainException;
 import com.algaworks.algashop.productcatalog.infrastructure.persistence.product.StockUpdateFailed;
 import com.algaworks.algashop.productcatalog.infrastructure.utility.BeanValidationUtil;
@@ -121,7 +120,7 @@ public class KafkaConfig {
         return event -> publish(event, properties.getStockEventTopicName(), kafkaTemplate, beanValidationUtil);
     }*/
 
-    private void publish(IntegrationEvent event, String destination,
+    private void publish(OutboundIntegrationEvent event, String destination,
                          KafkaTemplate<String, Object> kafkaTemplate, BeanValidationUtil beanValidationUtil) {
 
         beanValidationUtil.validate(event);

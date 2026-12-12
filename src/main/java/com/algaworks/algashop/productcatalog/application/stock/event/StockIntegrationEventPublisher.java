@@ -1,8 +1,8 @@
 package com.algaworks.algashop.productcatalog.application.stock.event;
 
-import com.algaworks.algashop.productcatalog.application.IntegrationEvent;
+import com.algaworks.algashop.productcatalog.application.OutboundIntegrationEvent;
 
 @Deprecated
 public interface StockIntegrationEventPublisher {
-    void send(IntegrationEvent event);
+    void send(OutboundIntegrationEvent event);
 }

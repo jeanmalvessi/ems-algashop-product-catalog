@@ -1,7 +1,7 @@
 package com.algaworks.algashop.productcatalog.application.product.event;
 
-import com.algaworks.algashop.productcatalog.application.IntegrationEvent;
+import com.algaworks.algashop.productcatalog.application.OutboundIntegrationEvent;
 
 public interface ProductIntegrationEventPublisher {
-    void send(IntegrationEvent event);
+    void send(OutboundIntegrationEvent event);
 }

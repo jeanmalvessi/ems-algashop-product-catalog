@@ -22,4 +22,7 @@ public class AlgaShopMessagingKafkaProperties {
 
     @Deprecated
     private String orderEventsConsumerGroup;
+
+    @NotBlank
+    private String stockCommandsTopicName;
 }

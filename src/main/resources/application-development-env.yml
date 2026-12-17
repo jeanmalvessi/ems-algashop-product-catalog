@@ -94,6 +94,7 @@ algashop:
   messaging:
     kafka:
       product-event-topic-name: product-catalog.product.events
+      stock-commands-topic-name: product-catalog.stock.commands
       #order-event-topic-name: ordering.order.events
       #stock-event-topic-name: product-catalog.stock.events
       #order-events-consumer-group: product-catalog.order-events

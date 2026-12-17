@@ -43,7 +43,10 @@ spring:
         ProductCatalog.ProductRestockedIntegrationEvent:com.algaworks.algashop.productcatalog.application.product.event.ProductRestockedIntegrationEvent,
         ProductCatalog.ProductSoldOutIntegrationEvent:com.algaworks.algashop.productcatalog.application.product.event.ProductSoldOutIntegrationEvent,
         ProductCatalog.ProductPriceChangedIntegrationEvent:com.algaworks.algashop.productcatalog.application.product.event.ProductPriceChangedIntegrationEvent,
-        ProductCatalog.ProductPriceChangedV2IntegrationEvent:com.algaworks.algashop.productcatalog.application.product.event.ProductPriceChangedV2IntegrationEvent
+        ProductCatalog.ProductPriceChangedV2IntegrationEvent:com.algaworks.algashop.productcatalog.application.product.event.ProductPriceChangedV2IntegrationEvent,
+        Stock.ReserveStockIntegrationCommand:com.algaworks.algashop.productcatalog.application.stock.command.ReserveStockIntegrationCommand,
+        Stock.StockReservationConfirmedIntegrationReply:com.algaworks.algashop.productcatalog.application.stock.reply.StockReservationConfirmedIntegrationReply,
+        Stock.StockReservationRejectedIntegrationReply:com.algaworks.algashop.productcatalog.application.stock.reply.StockReservationRejectedIntegrationReply
         #ProductCatalog.StockReservationConfirmedIntegrationEvent:com.algaworks.algashop.productcatalog.application.stock.event.StockReservationConfirmedIntegrationEvent,
         #ProductCatalog.StockReservationRejectedIntegrationEvent:com.algaworks.algashop.productcatalog.application.stock.event.StockReservationRejectedIntegrationEvent
     admin:
@@ -95,6 +98,7 @@ algashop:
     kafka:
       product-event-topic-name: product-catalog.product.events
       stock-commands-topic-name: product-catalog.stock.commands
+      stock-commands-consumer-group: product-catalog.stock-commands
       #order-event-topic-name: ordering.order.events
       #stock-event-topic-name: product-catalog.stock.events
       #order-events-consumer-group: product-catalog.order-events
